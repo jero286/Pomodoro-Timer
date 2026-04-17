@@ -1,0 +1,21 @@
+.container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 400;
+  background: transparent;
+  color: #ffffffaa;
+}
+
+.active {
+  font-weight: 600;
+  background: #fff;
+  color: #333;
+}

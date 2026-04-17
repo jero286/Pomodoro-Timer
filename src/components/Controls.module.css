@@ -1,0 +1,36 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 2rem;
+}
+
+.playButton {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #333;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.resetButton {
+  background: transparent;
+  border: none;
+  color: #ffffffaa;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.playAdjust {
+  padding-left: 10px;
+}
+
+.pauseAdjust {
+  padding-bottom: 5px;
+}

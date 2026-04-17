@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# 🍅 Pomodoro App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación de temporizador Pomodoro clásica construida con **React + TypeScript**, enfocada en simplicidad, claridad de código y una UI limpia.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Características
 
-## React Compiler
+- ⏱ Timer Pomodoro (25 min por defecto)
+- ☕ Descanso corto
+- 🛌 Descanso largo
+- ▶️ Controles de inicio / pausa
+- 🔄 Reset del temporizador
+- 🔊 Soporte para sonidos usando `use-sound`
+- 🎯 Manejo de estado con hooks personalizados
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tecnologías
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- ⚛️ React 19
+- 🟦 TypeScript
+- ⚡ Vite
+- 🎧 use-sound
+- 🧹 ESLint
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 📦 Instalación
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Clona el repositorio e instala las dependencias:
+
+```bash
+git clone <tu-repo>
+cd pomodoro-app
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🧪 Scripts disponibles
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev       # entorno de desarrollo
+npm run build     # build de producción
+npm run preview   # preview del build
+npm run lint      # análisis de código
 ```
+
+---
+
+## 🧠 Estructura general
+
+- `hooks/` → lógica del timer (`useTimer`)
+- `components/` → UI (controles, selector de modo, etc.)
+- `types/` → definiciones de tipos (Mode, TimerState, etc.)
+
+---
+
+## ⏳ Modos del temporizador
+
+- **Pomodoro** → 25 minutos
+- **Descanso corto** → 5 minutos
+- **Descanso largo** → 15 minutos
+
+_(valores configurables desde la lógica del timer)_
+
+---
+
+## 🎯 Objetivo del proyecto
+
+Este proyecto está orientado a:
+
+- practicar manejo de estado en React
+- trabajar con hooks personalizados
+- aplicar buenas prácticas con TypeScript
+- construir una UI simple pero cuidada
+
+---
+
+## 📄 Licencia
+
+Este proyecto es de uso libre para aprendizaje y práctica.
+Pero si lo usas avisame.
+Email: Cruzgarciajeronimo1420@gmail.com
