@@ -1,4 +1,5 @@
 import type { Mode } from "../types";
+import styles from "./Timer.module.css";
 
 interface Props {
   secondsLeft: number;
@@ -26,8 +27,8 @@ const Timer = ({ secondsLeft, totalSeconds, mode }: Props) => {
   const color = COLORS[mode];
 
   return (
-    <div style={{ position: "relative", width: "280px", height: "280px" }}>
-      <svg width="280" height="280" style={{ transform: "rotate(-90deg)" }}>
+    <div className={styles.container}>
+      <svg width="280" height="280" className={styles.svg}>
         <circle
           cx="140"
           cy="140"
@@ -46,38 +47,14 @@ const Timer = ({ secondsLeft, totalSeconds, mode }: Props) => {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
-          style={{ transition: "stroke-dashoffset 1s linear" }}
+          className={styles.progressTrack}
         />
       </svg>
 
-      <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          textAlign: "center",
-        }}
-      >
-        <p
-          style={{
-            fontSize: "56px",
-            fontWeight: 700,
-            color: "#fff",
-            margin: 0,
-          }}
-        >
-          {formatTime(secondsLeft)}
-        </p>
-        <p
-          style={{
-            fontSize: "14px",
-            color: "#ffffffaa",
-            margin: 0,
-            marginTop: "4px",
-          }}
-        >
-          {mode === "pomodoro" ? "Enfocate" : "Descansa"}
+      <div className={styles.info}>
+        <p className={styles.time}>{formatTime(secondsLeft)}</p>
+        <p className={styles.label}>
+          {mode === "pomodoro" ? "Enfocate" : "Descansá"}
         </p>
       </div>
     </div>

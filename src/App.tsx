@@ -2,6 +2,7 @@ import { useTimer } from "./hooks/useTimer";
 import Timer from "./components/Timer";
 import Controls from "./components/Controls";
 import ModeSelector from "./components/ModeSelector";
+import styles from "./App.module.css";
 
 const BG_COLORS: Record<string, string> = {
   pomodoro: "#c0392b",
@@ -14,27 +15,10 @@ const App = () => {
 
   return (
     <div
-      style={{
-        minHeight: "100vh",
-        background: BG_COLORS[state.mode],
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily: "sans-serif",
-        transition: "background 0.6s ease",
-      }}
+      className={styles.container}
+      style={{ background: BG_COLORS[state.mode] }}
     >
-      <h1
-        style={{
-          color: "#fff",
-          fontSize: "24px",
-          fontWeight: 500,
-          marginBottom: "2rem",
-        }}
-      >
-        Pomodoro
-      </h1>
+      <h1 className={styles.title}>Pomodoro</h1>
 
       <ModeSelector currentMode={state.mode} onChangeMode={changeMode} />
 
