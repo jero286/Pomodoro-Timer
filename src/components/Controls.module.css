@@ -28,5 +28,9 @@
 }
 
 .playAdjust {
-  padding-left: 10px; 
+  padding-left: 10px;
+}
+
+.pauseAdjust {
+  padding-bottom: 5px;
 }

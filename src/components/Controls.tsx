@@ -11,7 +11,9 @@ const Controls = ({ isRunning, onToggle, onReset }: Props) => {
     <div className={styles.container}>
       <button
         onClick={onToggle}
-        className={`${styles.playButton} ${!isRunning ? styles.playAdjust : ""}`}
+        className={`${styles.playButton} ${
+          isRunning ? styles.pauseAdjust : styles.playAdjust
+        }`}
       >
         {isRunning ? "⏸" : "▶"}
       </button>
