@@ -1,11 +1,13 @@
 .container {
   position: relative;
-  width: 280px;
-  height: 280px;
+  width: min(280px, 70vmin);
+  height: min(280px, 70vmin);
 }
 
 .svg {
   transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
 }
 
 .progressTrack {
@@ -21,15 +23,15 @@
 }
 
 .time {
-  font-size: 56px;
+  font-size: clamp(32px, 10vmin, 56px);
   font-weight: 700;
   color: #fff;
   margin: 0;
 }
 
 .label {
-  font-size: 14px;
+  font-size: clamp(12px, 3vmin, 14px);
   color: #ffffffaa;
   margin: 0;
-  margin-top: 4px;
+  margin-top: 14px;
 }

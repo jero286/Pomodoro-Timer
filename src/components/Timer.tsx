@@ -28,7 +28,7 @@ const Timer = ({ secondsLeft, totalSeconds, mode }: Props) => {
 
   return (
     <div className={styles.container}>
-      <svg width="280" height="280" className={styles.svg}>
+      <svg viewBox="0 0 280 280" className={styles.svg}>
         <circle
           cx="140"
           cy="140"
@@ -54,7 +54,7 @@ const Timer = ({ secondsLeft, totalSeconds, mode }: Props) => {
       <div className={styles.info}>
         <p className={styles.time}>{formatTime(secondsLeft)}</p>
         <p className={styles.label}>
-          {mode === "pomodoro" ? "Enfocate" : "Descansá"}
+          {mode === "pomodoro" ? "Enfocate" : "Descansa"}
         </p>
       </div>
     </div>

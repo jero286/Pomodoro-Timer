@@ -9,7 +9,10 @@ interface Props {
 const Controls = ({ isRunning, onToggle, onReset }: Props) => {
   return (
     <div className={styles.container}>
-      <button onClick={onToggle} className={styles.playButton}>
+      <button
+        onClick={onToggle}
+        className={`${styles.playButton} ${!isRunning ? styles.playAdjust : ""}`}
+      >
         {isRunning ? "⏸" : "▶"}
       </button>
 

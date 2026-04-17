@@ -6,14 +6,17 @@
 }
 
 .playButton {
-  width: 72px;
-  height: 72px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   border: none;
   background: #fff;
   color: #333;
   font-size: 28px;
   cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .resetButton {
@@ -22,4 +25,8 @@
   color: #ffffffaa;
   font-size: 24px;
   cursor: pointer;
+}
+
+.playAdjust {
+  padding-left: 10px; 
 }
