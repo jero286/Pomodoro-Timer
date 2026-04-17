@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import type { Mode, TimerConfig, TimerState } from "../types/index";
+import useSound from "use-sound";
+import type { Mode, TimerConfig, TimerState } from "../types";
 
 const DEFAULT_CONFIG: TimerConfig = {
   pomodoro: 25 * 60,
@@ -15,6 +16,45 @@ export const useTimer = () => {
   });
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const isRunningRef = useRef(false);
+  const [playBeep, { stop: stopBeep }] = useSound("/pomodoro-beeping.wav");
+
+  const toggle = () => {
+    if (isRunningRef.current) {
+      stopBeep();
+      isRunningRef.current = false;
+      setState((prev) => ({ ...prev, isRunning: false }));
+    } else {
+      stopBeep();
+      isRunningRef.current = true;
+      setState((prev) => ({
+        ...prev,
+        isRunning: true,
+        secondsLeft:
+          prev.secondsLeft === 0 ? DEFAULT_CONFIG[prev.mode] : prev.secondsLeft,
+      }));
+    }
+  };
+
+  const reset = () => {
+    stopBeep();
+    isRunningRef.current = false;
+    setState((prev) => ({
+      ...prev,
+      isRunning: false,
+      secondsLeft: DEFAULT_CONFIG[prev.mode],
+    }));
+  };
+
+  const changeMode = (mode: Mode) => {
+    stopBeep();
+    isRunningRef.current = false;
+    setState({
+      mode,
+      isRunning: false,
+      secondsLeft: DEFAULT_CONFIG[mode],
+    });
+  };
 
   useEffect(() => {
     if (state.isRunning) {
@@ -22,6 +62,8 @@ export const useTimer = () => {
         setState((prev) => {
           if (prev.secondsLeft === 0) {
             clearInterval(intervalRef.current!);
+            isRunningRef.current = false;
+            playBeep();
             return { ...prev, isRunning: false };
           }
           return { ...prev, secondsLeft: prev.secondsLeft - 1 };
@@ -33,23 +75,6 @@ export const useTimer = () => {
 
     return () => clearInterval(intervalRef.current!);
   }, [state.isRunning]);
-
-  const toggle = () =>
-    setState((prev) => ({ ...prev, isRunning: !prev.isRunning }));
-
-  const reset = () =>
-    setState((prev) => ({
-      ...prev,
-      isRunning: false,
-      secondsLeft: DEFAULT_CONFIG[prev.mode],
-    }));
-
-  const changeMode = (mode: Mode) =>
-    setState({
-      mode,
-      isRunning: false,
-      secondsLeft: DEFAULT_CONFIG[mode],
-    });
 
   return { state, toggle, reset, changeMode, config: DEFAULT_CONFIG };
 };
